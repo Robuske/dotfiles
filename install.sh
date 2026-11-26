@@ -75,7 +75,7 @@ move_gemrc() {
 brew_bundle() {
     log "Running Homebrew bundle..."
 
-    brew bundle --file="${DIR}/Brewfile"
+    brew bundle --no-upgrade --file="${DIR}/Brewfile"
 
     log "Finished Homebrew bundle."
 }
