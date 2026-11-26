@@ -4,6 +4,7 @@ brew "starship"
 cask "font-fira-code-nerd-font"
 brew "xcode-build-server"
 brew "gh"
+brew "actionlint"
 
 # Ruby
 brew "openssl@3"
