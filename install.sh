@@ -50,8 +50,16 @@ move_zsh() {
 move_gitconfig() {
     log "Setting up Git configuration..."
 
-    # TODO: Add way to create $HOME/.gitconfig.local
     create_symlink "${DIR}/gitconfig" "$HOME/.gitconfig"
+
+    local local_config="$HOME/.gitconfig.local"
+    if [ ! -f "$local_config" ]; then
+        local name email
+        read -rp "Git user name: " name
+        read -rp "Git user email: " email
+        git config --file "$local_config" user.name "$name"
+        git config --file "$local_config" user.email "$email"
+    fi
 
     log "Finished setting up Git configuration."
 }
