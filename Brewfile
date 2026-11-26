@@ -3,6 +3,7 @@ brew "asdf"
 brew "starship"
 cask "font-fira-code-nerd-font"
 brew "xcode-build-server"
+brew "periphery"
 brew "gh"
 brew "actionlint"
 
