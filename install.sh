@@ -95,6 +95,8 @@ install() {
     move_zsh
     move_gitconfig
     move_gemrc
+    ### Should check if .config exists
+    create_symlink "${DIR}/starship.toml" "$HOME/.config/starship.toml"
     # Needs way to reload shell
     brew_bundle
     # Needs way to reload shell

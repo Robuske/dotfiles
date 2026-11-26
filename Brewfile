@@ -1,8 +1,9 @@
 # Basic
 brew "asdf"
+brew "starship"
+cask "font-fira-code-nerd-font"
 brew "xcode-build-server"
 brew "gh"
-cask "font-fira-code-nerd-font"
 
 # Ruby
 brew "openssl@3"
