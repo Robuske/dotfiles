@@ -18,6 +18,7 @@ install_brew() {
         log "Installing Homebrew..."
 
         /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+        eval "$(/opt/homebrew/bin/brew shellenv)"
 
         log "Finished Homebrew installation."
     else
@@ -29,7 +30,7 @@ install_oh_my_zsh() {
     if [ ! -d "$HOME/.oh-my-zsh" ]; then
         log "Installing Oh My Zsh..."
 
-        sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+        sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 
         log "Finished Oh My Zsh installation."
     else
@@ -92,17 +93,13 @@ install() {
 
     install_brew
     install_oh_my_zsh
-    # Needs way to reload shell
     move_zsh
     move_gitconfig
     move_gemrc
-    ### Should check if .config exists
+    mkdir -p "$HOME/.config"
     create_symlink "${DIR}/starship.toml" "$HOME/.config/starship.toml"
-    # Needs way to reload shell
     brew_bundle
-    # Needs way to reload shell
     install_asdf_plugins
-    # Needs way to reload shell
 
     log "Instalation completed successfully!"
 }
