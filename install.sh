@@ -112,7 +112,7 @@ install() {
     brew_bundle
     install_asdf_plugins
 
-    log "Instalation completed successfully!"
+    log "Installation completed successfully!"
 }
 
 install
