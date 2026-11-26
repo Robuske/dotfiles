@@ -121,5 +121,8 @@ export PATH="$HOME/.local/bin:$PATH"
 #--- Go
 . ${ASDF_DATA_DIR:-$HOME/.asdf}/plugins/golang/set-env.zsh
 
+# Tells sharp to use its own bundled vips library instead of the global one
+export SHARP_IGNORE_GLOBAL_LIBVIPS=1
+
 #--- Java
 . ~/.asdf/plugins/java/set-java-home.zsh
