@@ -8,5 +8,9 @@
 	date = local
 [push]
 	autoSetupRemote = true
+[init]
+	defaultBranch = main
+[merge]
+	conflictStyle = zdiff3
 [mergetool]
 	keepBackup = false
